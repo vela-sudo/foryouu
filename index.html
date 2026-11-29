@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Night, Love ♡</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 16px;
+  font-family: Georgia, serif;
+  color: #f7eeda;
+  background: radial-gradient(ellipse at top, #34466d, #101a32 65%, #080e1c);
+  overflow-x: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 20%, white, transparent),
+    radial-gradient(2px 2px at 70% 30%, white, transparent),
+    radial-gradient(2px 2px at 40% 80%, white, transparent),
+    radial-gradient(1px 1px at 85% 70%, white, transparent);
+  background-size: 180px 180px;
+  animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .3; }
+  to { opacity: 1; }
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  padding: 35px 25px;
+  text-align: center;
+  border: 1px solid #ffffff30;
+  border-radius: 25px;
+  background: #ffffff0c;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 15px 60px #0005;
+}
+
+.moon {
+  font-size: 65px;
+  margin-bottom: 12px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+h1 {
+  font-size: 35px;
+  margin: 10px 0 20px;
+  color: #fff1d5;
+}
+
+.message {
+  line-height: 1.9;
+  font-size: 16px;
+  color: #e0e5f0;
+}
+
+.love {
+  color: #f5cbd8;
+  font-size: 23px;
+  margin: 18px 0;
+}
+
+.divider {
+  width: 55%;
+  border: 0;
+  border-top: 1px solid #ffffff40;
+  margin: 25px auto;
+}
+
+.song-title {
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.song-desc {
+  font-size: 13px;
+  color: #bac8df;
+  line-height: 1.7;
+}
+
+.player {
+  margin-top: 22px;
+  padding: 22px 15px;
+  background: #ffffff12;
+  border: 1px solid #ffffff20;
+  border-radius: 20px;
+}
+
+.cover {
+  width: 115px;
+  height: 115px;
+  margin: auto;
+  border-radius: 15px;
+  background: linear-gradient(145deg,#7389b5,#253451);
+  display: grid;
+  place-items: center;
+  font-size: 55px;
+}
+
+.track {
+  margin: 15px 0 5px;
+  font-size: 17px;
+}
+
+.artist {
+  font-size: 12px;
+  color: #bac8df;
+}
+
+button {
+  margin: 18px auto 10px;
+  border: 0;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  font-size: 25px;
+  color: #18233b;
+  background: #f5e9d0;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover { transform: scale(1.1); }
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #f5e9d0;
+  cursor: pointer;
+}
+
+.time {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #bac8df;
+}
+
+.footer {
+  margin-top: 25px;
+  font-style: italic;
+  font-size: 14px;
+  color: #f5dce3;
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<main class="card">
+  <div class="moon">🌙</div>
+
+  <h1>hallo, lovee ♡</h1>
+
+  <div class="message">
+    gimana harinyaa kaaa?<br><br>
+    aku harap secape apapun kakaa,<br>
+    aku bisa jadi tempat buat kaka pulang.<br><br>
+    aku selalu ada disini,
+  </div>
+
+  <div class="love">lopyuuu bebhhh ♡</div>
+
+  <hr class="divider">
+
+  <div class="song-title">a little song for you ♡</div>
+  <div class="song-desc">
+    sebelum tidur aku mau kasih lagu duluu,<br>
+    dengerin yaa
+  </div>
+
+  <section class="player">
+    <div class="cover">🌌</div>
+    <div class="track">A song for tonight</div>
+    <div class="artist">just for you ♡</div>
+
+    <button id="playBtn" aria-label="Play music">▶</button>
+
+    <div class="time">
+      <span id="current">0:00</span>
+      <span id="duration">0:00</span>
+    </div>
+    <input type="range" id="progress" value="0" min="0" max="100">
+  </section>
+
+  <div class="footer">
+    sleep well, my favorite person ♡
+  </div>
+</main>
+
+<audio id="music" src="music/lagu.mp3"></audio>
+
+<script>
+const music = document.getElementById("music");
+const btn = document.getElementById("playBtn");
+const progress = document.getElementById("progress");
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+  const min = Math.floor(seconds / 60);
+  const sec = Math.floor(seconds % 60);
+  return min + ":" + String(sec).padStart(2, "0");
+}
+
+btn.addEventListener("click", async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+      btn.textContent = "Ⅱ";
+    } catch (error) {
+      alert("Lagunya belum tersedia. Cek file MP3 kamu ya!");
+    }
+  } else {
+    music.pause();
+    btn.textContent = "▶";
+  }
+});
+
+music.addEventListener("loadedmetadata", () => {
+  document.getElementById("duration").textContent =
+    formatTime(music.duration);
+});
+
+music.addEventListener("timeupdate", () => {
+  document.getElementById("current").textContent =
+    formatTime(music.currentTime);
+
+  progress.value = music.duration
+    ? (music.currentTime / music.duration) * 100
+    : 0;
+});
+
+progress.addEventListener("input", () => {
+  if (music.duration) {
+    music.currentTime = (progress.value / 100) * music.duration;
+  }
+});
+
+music.addEventListener("ended", () => {
+  btn.textContent = "▶";
+  progress.value = 0;
+});
+</script>
+</body>
+</html>
